@@ -1,10 +1,17 @@
-# *Status*: Not Active
-This project is no longer maintained. I'd be glad to transfer ownership, or otherwise you can easily replace it by some of the many forks (let me know if someone wants to list theirs here, or some oher library). The library itself shouldn't change much, but there are occational changes needed to keep up with Laravel and PHP version updates
- * https://github.com/24Slides/laravel-saml2
+# *Status*: Security Fork (2.2.0+)
 
-## Laravel 5 - Saml2
+> **This is a security-maintained fork** of the abandoned `aacotroneo/laravel-saml2` package.
+>
+> **Why this fork exists:** The original package is pinned to `onelogin/php-saml` 3.x, which depends on `robrichards/xmlseclibs` 3.x — a version with multiple unpatched security advisories (critical: RSA-to-HMAC key confusion, high: XPath injection DoS, medium: Bleichenbacher padding oracle). This fork bumps the dependency to `onelogin/php-saml` 4.x, which uses `robrichards/xmlseclibs` 4.x where all known advisories are fixed.
+>
+> **Changes from original:**
+> - `onelogin/php-saml`: `^3.0.0` → `^4.0`
+> - `php`: `>=5.5.0` → `>=8.0`
+> - All public API signatures verified unchanged between php-saml 3.x and 4.x
+>
+> **Original upstream:** https://github.com/aacotroneo/laravel-saml2 (abandoned)
 
-[![Build Status](https://travis-ci.org/aacotroneo/laravel-saml2.svg)](https://travis-ci.org/aacotroneo/laravel-saml2)
+## Laravel - Saml2
 
 A Laravel package for Saml2 integration as a SP (service provider) based on  [OneLogin](https://github.com/onelogin/php-saml) toolkit, which is much lighter and easier to install than simplesamlphp SP. It doesn't need separate routes or session storage to work!
 
@@ -12,16 +19,24 @@ The aim of this library is to be as simple as possible. We won't mess with Larav
 
 ## Installation - Composer
 
-You can install the package via composer:
+Add this repository to your `composer.json`:
 
-```
-composer require aacotroneo/laravel-saml2
-```
-Or manually add this to your composer.json:
-
-**composer.json**
 ```json
-"aacotroneo/laravel-saml2": "*"
+"repositories": [
+    {
+        "type": "vcs",
+        "url": "https://github.com/incoming-th/laravel-saml2"
+    }
+],
+"require": {
+    "aacotroneo/laravel-saml2": "^2.2"
+}
+```
+
+Then run:
+
+```
+composer update aacotroneo/laravel-saml2
 ```
 
 If you are using Laravel 5.5 and up, the service provider will automatically get registered.
